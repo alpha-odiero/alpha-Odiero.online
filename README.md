@@ -1,5 +1,9 @@
 # Alpha Odiero Online
 
-The portfolio site source is in [`alpha-portfolio/`](alpha-portfolio/). The GitHub Actions workflow deploys that folder's contents to GitHub Pages on pushes to `main`, placing `index.html`, assets, `robots.txt`, and `sitemap.xml` at the domain root.
+The static portfolio site is served from the repository root:
 
-In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The `alpha-portfolio/CNAME` file configures the custom domain `alpha-odiero.online`; its DNS records must point to GitHub Pages.
+- `index.html` is the homepage.
+- `styles.css`, `script.js`, and `assets/` provide the site styles, behavior, and media.
+- `robots.txt` and `sitemap.xml` provide crawler guidance and sitemap data.
+
+For Vercel, keep **Root Directory** set to the repository root (`.`) and assign the production domain in the project settings.
