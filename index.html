@@ -10,8 +10,8 @@
     <meta name="author" content="Alpha Odiero" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://alpha-odiero.online/" />
-    <link rel="icon" type="image/png" href="assets/logo-dark.png" />
-    <link rel="apple-touch-icon" href="assets/logo-dark.png" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alpha Odiero" />
@@ -27,6 +27,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.simpleicons.org" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css" />
@@ -52,7 +53,7 @@
     <header class="site-header" id="site-header">
       <div class="shell header-inner">
         <a class="brand" href="#home" aria-label="Alpha Odiero home">
-          <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+          <img class="brand-icon" src="assets/icon.png" alt="" aria-hidden="true" />
           <span>Alpha <strong>Odiero</strong></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
@@ -188,49 +189,84 @@
             <span class="skill-number">01</span>
             <h3>Frontend</h3>
             <ul class="skill-list">
-              <li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>HTML5</li><li>CSS3</li><li>Responsive Design</li><li>UI/UX Implementation</li>
+              <li><img src="https://cdn.simpleicons.org/javascript" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>JavaScript</span></li>
+              <li><img src="https://cdn.simpleicons.org/typescript" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>TypeScript</span></li>
+              <li><img src="https://cdn.simpleicons.org/react" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>React</span></li>
+              <li><img src="https://cdn.simpleicons.org/nextdotjs" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Next.js</span></li>
+              <li><img src="https://cdn.simpleicons.org/html5" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>HTML5</span></li>
+              <li><i class="fa-brands fa-css3-alt skill-brand-css" aria-hidden="true"></i><span>CSS3</span></li>
+              <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Responsive Design</span></li>
+              <li><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i><span>UI/UX Implementation</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">02</span>
             <h3>Backend</h3>
             <ul class="skill-list">
-              <li>Node.js</li><li>Express.js</li><li>Python</li><li>FastAPI</li><li>REST API Development</li><li>API Architecture</li>
+              <li><img src="https://cdn.simpleicons.org/nodedotjs" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Node.js</span></li>
+              <li><img src="https://cdn.simpleicons.org/express" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Express.js</span></li>
+              <li><img src="https://cdn.simpleicons.org/python" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Python</span></li>
+              <li><img src="https://cdn.simpleicons.org/fastapi" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>FastAPI</span></li>
+              <li><i class="fa-solid fa-plug" aria-hidden="true"></i><span>REST API Development</span></li>
+              <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>API Architecture</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">03</span>
             <h3>Databases</h3>
             <ul class="skill-list">
-              <li>PostgreSQL</li><li>MySQL</li><li>SQLite3</li><li>Prisma</li><li>SQLAlchemy</li><li>Database Design &amp; ERD</li>
+              <li><img src="https://cdn.simpleicons.org/postgresql" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>PostgreSQL</span></li>
+              <li><img src="https://cdn.simpleicons.org/mysql" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>MySQL</span></li>
+              <li><img src="https://cdn.simpleicons.org/sqlite" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>SQLite3</span></li>
+              <li><img src="https://cdn.simpleicons.org/prisma" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Prisma</span></li>
+              <li><img src="https://cdn.simpleicons.org/sqlalchemy" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>SQLAlchemy</span></li>
+              <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Database Design &amp; ERD</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">04</span>
             <h3>DevOps &amp; Cloud</h3>
             <ul class="skill-list">
-              <li>Git &amp; GitHub</li><li>Linux &amp; CLI</li><li>Vercel</li><li>Netlify</li><li>Render</li><li>AWS</li><li>CI/CD</li>
+              <li><span class="skill-icon-pair"><img src="https://cdn.simpleicons.org/git" alt="" width="24" height="24" loading="lazy" decoding="async" /><img src="https://cdn.simpleicons.org/github" alt="" width="24" height="24" loading="lazy" decoding="async" /></span><span>Git &amp; GitHub</span></li>
+              <li><span class="skill-icon-pair"><img src="https://cdn.simpleicons.org/linux" alt="" width="24" height="24" loading="lazy" decoding="async" /><i class="fa-solid fa-terminal" aria-hidden="true"></i></span><span>Linux &amp; CLI</span></li>
+              <li><img src="https://cdn.simpleicons.org/vercel" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Vercel</span></li>
+              <li><img src="https://cdn.simpleicons.org/netlify" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Netlify</span></li>
+              <li><img src="https://cdn.simpleicons.org/render" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Render</span></li>
+              <li><i class="fa-brands fa-aws skill-aws" aria-hidden="true"></i><span>AWS</span></li>
+              <li><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>CI/CD</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">05</span>
             <h3>Cybersecurity</h3>
             <ul class="skill-list">
-              <li>Authentication &amp; Authorization</li><li>Data Encryption</li><li>Secure Coding Practices</li><li>Network Security Basics</li>
+              <li><i class="fa-solid fa-key" aria-hidden="true"></i><span>Authentication &amp; Authorization</span></li>
+              <li><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Data Encryption</span></li>
+              <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Secure Coding Practices</span></li>
+              <li><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span>Network Security Basics</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">06</span>
             <h3>Software Architecture</h3>
             <ul class="skill-list">
-              <li>Full-Stack Architecture</li><li>RESTful Architecture</li><li>Database Architecture</li><li>Scalable Application Design</li><li>Third-Party API Integration</li><li>Cloud-based Architecture</li>
+              <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Full-Stack Architecture</span></li>
+              <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>RESTful Architecture</span></li>
+              <li><i class="fa-solid fa-database" aria-hidden="true"></i><span>Database Architecture</span></li>
+              <li><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span>Scalable Application Design</span></li>
+              <li><i class="fa-solid fa-link" aria-hidden="true"></i><span>Third-Party API Integration</span></li>
+              <li><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloud-Based Architecture</span></li>
             </ul>
           </article>
           <article class="skill-card" role="listitem">
             <span class="skill-number">07</span>
             <h3>AI &amp; Automation</h3>
             <ul class="skill-list">
-              <li>OpenAI API</li><li>LangChain</li><li>Python Automation</li><li>Workflow Automation</li><li>Web Scraping</li>
+              <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/openai.svg" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>OpenAI API</span></li>
+              <li><img src="https://cdn.simpleicons.org/langchain" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>LangChain</span></li>
+              <li><img src="https://cdn.simpleicons.org/python" alt="" width="28" height="28" loading="lazy" decoding="async" /><span>Python Automation</span></li>
+              <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Workflow Automation</span></li>
+              <li><i class="fa-solid fa-spider" aria-hidden="true"></i><span>Web Scraping</span></li>
             </ul>
           </article>
         </div>
@@ -609,7 +645,6 @@
       </div>
       <div class="shell footer-bottom">
         <span>© <span id="year">2026</span> Alpha Odiero. All rights reserved.</span>
-        <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
         <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>

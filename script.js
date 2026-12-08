@@ -18,19 +18,39 @@ const menuButton = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('#primary-nav');
 
 if (menuButton && primaryNav) {
+  function closeNavigation() {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    primaryNav.classList.remove('is-open');
+  }
+
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    primaryNav.classList.toggle('is-open', !isOpen);
+    if (isOpen) {
+      closeNavigation();
+      return;
+    }
+
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', 'Close navigation');
+    primaryNav.classList.add('is-open');
   });
 
   primaryNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
-      primaryNav.classList.remove('is-open');
-    });
+    link.addEventListener('click', closeNavigation);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      closeNavigation();
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (header && !header.contains(event.target) && menuButton.getAttribute('aria-expanded') === 'true') {
+      closeNavigation();
+    }
   });
 }
 
