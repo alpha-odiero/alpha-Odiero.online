@@ -253,7 +253,7 @@ h1, h2, h3 { font-family: var(--serif); }
 .map-pin-home::after { position: absolute; inset: -8px; content: ''; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85); animation: pin-pulse 2.4s ease-out infinite; }
 .map-pin-home em { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); padding: 5px 9px; border-radius: 100px; background: #fff; color: #4b4d44; font-size: 9px; font-style: normal; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); }
 @keyframes pin-pulse { 0% { transform: scale(0.7); opacity: 0.9; } 80% { transform: scale(1.5); opacity: 0; } 100% { opacity: 0; } }
-.map-wave { position: absolute; left: 77%; top: 52%; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(63, 113, 35, 0.85); transform: translate(-50%, -50%); pointer-events: none; z-index: 0; animation: map-ripple 4.8s cubic-bezier(0.22, 0.61, 0.32, 1) infinite; }
+.map-wave { position: absolute; left: 73%; top: 43.8%; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(63, 113, 35, 0.85); transform: translate(-50%, -50%); pointer-events: none; z-index: 0; animation: map-ripple 4.8s cubic-bezier(0.22, 0.61, 0.32, 1) infinite; }
 .map-wave-2 { animation-delay: -1.6s; }
 .map-wave-3 { animation-delay: -3.2s; }
 @keyframes map-ripple {
