@@ -80,22 +80,66 @@ document.querySelectorAll('dialog').forEach((dialog) => {
   });
 });
 
+const COOKIE_NAME = 'alpha-cookie-preference';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 180;
+const cookieBanner = document.querySelector('#cookie-banner');
 const cookieDialog = document.querySelector('#cookie-dialog');
 const cookieSettings = document.querySelector('#cookie-settings');
-if (cookieDialog && cookieSettings) {
-  cookieSettings.addEventListener('click', () => openDialog('cookie-dialog'));
-  const savePreference = document.querySelector('#save-cookie-preference');
-  if (savePreference) {
-    savePreference.addEventListener('click', () => {
-      try {
-        window.localStorage.setItem('alpha-cookie-preference', 'essential-only');
-      } catch {
-        // The preference is optional when browser storage is unavailable.
-      }
-      cookieDialog.close();
-    });
+
+function readCookie() {
+  const prefix = `${COOKIE_NAME}=`;
+  const entry = document.cookie.split('; ').find((item) => item.startsWith(prefix));
+  if (!entry) return null;
+  const value = decodeURIComponent(entry.slice(prefix.length));
+  return value === 'all' || value === 'essential' ? value : null;
+}
+
+function writeCookie(value) {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${COOKIE_NAME}=${encodeURIComponent(value)}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax${secure}`;
+}
+
+function saveCookiePreference(value) {
+  writeCookie(value);
+  if (cookieBanner) cookieBanner.hidden = true;
+}
+
+function currentPreference() {
+  const stored = readCookie();
+  if (stored) return stored;
+  try {
+    const legacy = window.localStorage.getItem('alpha-cookie-preference');
+    return legacy === 'all' || legacy === 'essential-only' ? (legacy === 'all' ? 'all' : 'essential') : null;
+  } catch {
+    return null;
   }
 }
+
+const savedPreference = currentPreference();
+if (savedPreference) {
+  writeCookie(savedPreference);
+  if (cookieBanner) cookieBanner.hidden = true;
+} else if (cookieBanner) {
+  cookieBanner.hidden = false;
+}
+
+document.querySelector('#accept-cookies')?.addEventListener('click', () => saveCookiePreference('all'));
+document.querySelector('#reject-cookies')?.addEventListener('click', () => saveCookiePreference('essential'));
+
+if (cookieSettings) {
+  cookieSettings.addEventListener('click', () => {
+    const preference = currentPreference() || 'essential';
+    const option = cookieDialog?.querySelector(`input[name="cookie-preference"][value="${preference}"]`);
+    if (option) option.checked = true;
+    openDialog('cookie-dialog');
+  });
+}
+
+document.querySelector('#save-cookie-preference')?.addEventListener('click', () => {
+  const selected = cookieDialog?.querySelector('input[name="cookie-preference"]:checked');
+  if (selected) saveCookiePreference(selected.value);
+  if (cookieDialog?.open) cookieDialog.close();
+});
 
 const contactForm = document.querySelector('#contact-form');
 if (contactForm) {
